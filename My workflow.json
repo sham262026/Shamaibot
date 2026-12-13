@@ -1,0 +1,129 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "={{ $json.output[0].content[0].text }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        368,
+        -32
+      ],
+      "id": "9f8348d2-e864-447e-a9c3-ad557a000e95",
+      "name": "Send a text message",
+      "webhookId": "8183b478-d9ed-446a-a050-6eacba6829bf",
+      "credentials": {
+        "telegramApi": {
+          "id": "8aYwMLfQ2dT5awlJ",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -224,
+        -32
+      ],
+      "id": "37d93bf9-98a4-4f5e-af84-5a242e92432a",
+      "name": "Telegram Trigger",
+      "webhookId": "4664b90d-0503-4f4c-aa53-4fb1decce8f0",
+      "credentials": {
+        "telegramApi": {
+          "id": "8aYwMLfQ2dT5awlJ",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-6-luna",
+          "mode": "list",
+          "cachedResultName": "GPT-6-LUNA"
+        },
+        "responses": {
+          "values": [
+            {
+              "content": "={{ $json.message.text }}"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.3,
+      "position": [
+        16,
+        -32
+      ],
+      "id": "7196684e-4cba-48f0-ac6e-3e68cdcc7dcc",
+      "name": "Message a model",
+      "credentials": {
+        "openAiApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a text message": {
+      "main": [
+        []
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "1609ace6-a776-4ee9-a8d9-3f7898a3b9d5",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "6c1d52241f0461ff8310f5315a6399d5fb7ac2303cccebca03eb24d1f9b5c9f5"
+  },
+  "nodeGroups": [],
+  "id": "AezJRr39E6BoJ0GL",
+  "tags": []
+}
